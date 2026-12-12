@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leçon 1 : Preuve et complexité algorithmique – Portfolio ALC2101</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="titre">
+      <h1>📒 Portfolio évolutif – GBOKO Koffi Samuel</h1>
+      <p>UE ALC2101 : Algorithmique et Complexité – Master BDA – UVCI 2026-2027</p>
+    </div>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="lecon1.html" class="actif">Leçon 1 : Preuve et complexité algorithmique</a>
+      <a href="bilan.html">Bilan final</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Leçon 1 : Preuve et complexité algorithmique</h1>
+    <p class="meta">Cours du Dr. ATTA Amanvon Ferdinand – Octobre 2026</p>
+
+    <!-- ===================================================== -->
+    <h2>1. Journal d’apprentissage réflexif</h2>
+    <p>
+      Cette semaine, j’ai appris qu’avant de valider un algorithme, il faut d’abord le
+      <strong>prouver</strong> (montrer qu’il est correct), puis déterminer sa
+      <strong>complexité temporelle et spatiale</strong> afin d’obtenir un algorithme optimisé.
+    </p>
+    <p>
+      Les notions qui m’ont paru les plus claires sont la <strong>terminaison</strong> et la
+      <strong>correction partielle</strong> : leurs définitions sont simples et elles suivent une
+      logique naturelle. Pour dire qu’un algorithme est correct, on doit prouver qu’il s’arrête et qu’il
+      donne le résultat attendu. Ma principale difficulté a été le <strong>variant</strong> : au début,
+      je ne voyais pas comment le trouver dans une boucle.
+    </p>
+    <p>
+      Pour comprendre, j’ai consacré plus de 2 heures par jour pendant 2 jours à la leçon. J’ai d’abord
+      donné le cours à NotebookLM pour en faire ressortir les points importants. Ensuite, j’ai utilisé
+      un assistant IA (Gemini) en lui demandant de m’expliquer le cours le plus simplement possible,
+      sous forme de cours interactif avec des exercices à la fin de chaque notion. Ma réussite :
+      j’ai fait une série d’exercices où j’ai réussi à déterminer le grand O et à trouver le variant
+      et l’invariant.
+    </p>
+    <p>
+      Pendant cette leçon, je me suis senti <strong>un peu perdu</strong> : j’avais du mal à voir la
+      pertinence de ce cours et le lien avec ma spécialité, la data analytics. En avançant, j’ai compris
+      que lorsqu’on traite de très grandes quantités de données, le choix d’un algorithme efficace
+      fait directement la différence entre un traitement rapide et un traitement impossible.
+    </p>
+
+    <!-- ===================================================== -->
+    <h2>2. Synthèse personnelle des concepts clés</h2>
+
+    <h3>Algorithme</h3>
+    <p>
+      Un algorithme est une suite d’instructions qui reçoit des données en entrée et produit des
+      données en sortie.
+    </p>
+
+    <h3>Pourquoi prouver un algorithme ?</h3>
+    <p>
+      On pourrait tester un algorithme en entrant des données à la main et en vérifiant les résultats.
+      Mais on se rend vite compte que cette méthode est dépassée : on ne peut pas tester tous les cas
+      possibles, surtout avec un grand nombre de données. C’est pourquoi il faut <strong>prouver</strong>
+      que l’algorithme est correct : une preuve est valable pour toutes les données, et quelle que soit
+      la machine qui exécute l’algorithme.
+    </p>
+
+    <h3>Terminaison et variant</h3>
+    <p>
+      Dire qu’un algorithme <strong>termine</strong>, c’est dire qu’une fois lancé, il ne tourne pas à
+      l’infini : il s’arrête à un moment donné.
+    </p>
+    <p>
+      Le <strong>variant</strong> est l’élément qui prouve que l’algorithme se termine vraiment. Dans une
+      boucle, c’est une valeur entière, supérieure ou égale à zéro, qui diminue à chaque tour de boucle
+      (par exemple de 1) tout en restant positive. Comme elle ne peut pas descendre indéfiniment sous zéro,
+      la boucle finit forcément par s’arrêter. Le variant fixe en quelque sorte la limite de l’algorithme.
+    </p>
+
+    <h3>Invariant de boucle et correction</h3>
+    <p>
+      Un <strong>invariant de boucle</strong> est une condition qui reste vraie avant et après chaque
+      itération d’une boucle. Il sert à prouver mathématiquement que l’algorithme produit bien le
+      résultat attendu.
+    </p>
+    <ul>
+      <li>La <strong>correction partielle</strong> prouve que l’algorithme donne le résultat attendu.</li>
+      <li>La <strong>correction totale</strong>, c’est la terminaison + la correction partielle.</li>
+    </ul>
+
+    <h3>Complexité d’un algorithme</h3>
+    <p>
+      La complexité, c’est la quantité de ressources nécessaires à l’exécution d’un algorithme :
+    </p>
+    <ul>
+      <li>
+        la <strong>complexité temporelle</strong> correspond au nombre d’opérations effectuées par
+        l’algorithme ; c’est ce nombre qui détermine le temps d’exécution ;
+      </li>
+      <li>
+        la <strong>complexité spatiale</strong> correspond à la quantité de mémoire vive supplémentaire
+        utilisée par l’algorithme pendant son exécution.
+      </li>
+    </ul>
+    <p>
+      On s’intéresse surtout au <strong>pire cas</strong>, car c’est le plafond de l’algorithme : il ne
+      pourra jamais faire plus d’opérations que cela. Une fois le pire cas connu, on sait que le cas
+      moyen et le meilleur cas sont en dessous. On a donc une garantie, sans devoir calculer les trois.
+    </p>
+
+    <h3>Notation grand O</h3>
+    <p>
+      La notation <strong>grand O</strong> sert à décrire l’allure de croissance d’un algorithme quand la
+      quantité de données <em>n</em> devient gigantesque, en ignorant les détails insignifiants.
+      Par exemple, dans 4n² + 2n + 6, quand <em>n</em> est très grand, c’est n² qui l’emporte sur tout
+      le reste ; on ignore les termes plus petits et la constante 4, donc on écrit O(n²).
+    </p>
+
+    <p><strong>Règles de calcul que j’ai retenues :</strong></p>
+    <ul>
+      <li>opérations simples (affectation, comparaison…) : O(1) ;</li>
+      <li>boucle simple de n tours : O(n) ;</li>
+      <li>boucles imbriquées (une boucle dans une boucle) : O(n²).</li>
+    </ul>
+
+    <p><strong>Classement des complexités, du plus rapide au plus lent :</strong></p>
+    <p>O(1) → O(log n) → O(n) → O(n log n) → O(n²) → O(2ⁿ)</p>
+    <ul>
+      <li>
+        <strong>O(1)</strong> est le plus rapide : le temps reste le même, quelle que soit la quantité de
+        données.
+      </li>
+      <li>
+        <strong>O(2ⁿ)</strong>, le cas exponentiel, est le plus lent : chaque donnée en plus double le
+        nombre d’opérations. Avec seulement 10 données on a déjà 1 024 opérations, et avec 100 données
+        le nombre devient astronomique. C’est encore bien pire que O(n²), où 10 000 données donnent
+        10 000 × 10 000 = 100 millions d’opérations.
+      </li>
+    </ul>
+
+    <h3>Classes de problèmes (P, NP) et réduction polynomiale</h3>
+    <p>
+      Ces notions sont encore floues pour moi. Ce que j’en retiens pour l’instant : certains problèmes
+      peuvent être résolus en un temps raisonnable (classe P), tandis que pour d’autres, on sait
+      seulement vérifier rapidement une solution proposée (classe NP), comme une grille de Sudoku
+      déjà remplie. Je dois encore travailler les notions de NP-difficile, NP-complet et de réduction
+      polynomiale (voir mon auto-évaluation).
+    </p>
+
+    <!-- ===================================================== -->
+    <h2>3. Application pratique dans mon contexte</h2>
+    <p>
+      Je suis étudiant. Je n’ai pas encore réalisé de projet, mais je m’exerce en
+      <strong>Python</strong> et en <strong>SQL</strong>, et la tâche que je rencontre le plus souvent est
+      le <strong>parcours</strong> de données. J’ai choisi un exemple tiré de mon quotidien.
+    </p>
+
+    <h3>Exemple : retrouver une transaction dans mon historique Mobile Money</h3>
+    <p>
+      Quand je cherche une transaction précise dans l’historique de mon téléphone, l’application
+      peut :
+    </p>
+    <ul>
+      <li>
+        <strong>parcourir la liste une par une</strong> jusqu’à trouver la bonne transaction : c’est une
+        recherche linéaire en <strong>O(n)</strong>. Dans le pire cas (la transaction n’existe pas ou est
+        tout à la fin), il faut tout regarder ;
+      </li>
+      <li>
+        <strong>utiliser la date</strong>, puisque l’historique est trié par date : on peut couper la liste
+        en deux à chaque étape (recherche dichotomique), ce qui donne <strong>O(log n)</strong>. Pour
+        1 000 000 de transactions, cela fait environ 20 étapes au lieu de 1 000 000.
+      </li>
+    </ul>
+    <p>
+      Le même raisonnement s’applique à mes exercices en Python : si je compare chaque ligne d’un fichier
+      avec toutes les autres pour trouver des doublons (deux boucles imbriquées), j’obtiens O(n²).
+      Avec 100 000 lignes, cela fait 10 milliards de comparaisons. En data analytics, on manipule
+      souvent des millions de lignes : c’est là que je vois l’utilité de ce cours. Avant d’écrire une
+      boucle, je dois me demander quelle sera sa complexité dans le pire cas.
+    </p>
+
+    <!-- ===================================================== -->
+    <h2>4. Auto-évaluation et méta-cognition</h2>
+
+    <table>
+      <tr><th>Notion</th><th>Mon niveau (1 à 5)</th></tr>
+      <tr><td>Définition d’un algorithme</td><td>4</td></tr>
+      <tr><td>Preuve de terminaison (variant)</td><td>3</td></tr>
+      <tr><td>Correction partielle (invariant)</td><td>3</td></tr>
+      <tr><td>Notation grand O</td><td>3</td></tr>
+      <tr><td>Calcul de complexité d’un algorithme</td><td>5</td></tr>
+      <tr><td>Classes de complexité (O(1), O(n), O(n²)…)</td><td>5</td></tr>
+      <tr><td>Classes P / NP / NP-complet</td><td>3</td></tr>
+      <tr><td>Réduction polynomiale</td><td>3</td></tr>
+    </table>
+
+    <table>
+      <tr>
+        <th style="width:30%">Ce que je maîtrise bien</th>
+        <td>
+          Je sais ce que sont un invariant, la terminaison et la correction partielle. Quand on me demande
+          de prouver un algorithme, je sais qu’il faut montrer sa terminaison et sa correction partielle,
+          et je sais trouver un variant et un invariant adaptés. Je sais calculer la complexité d’un
+          algorithme et je connais les classes de complexité. Je maîtrise plus ou moins la notation grand O.
+        </td>
+      </tr>
+      <tr>
+        <th>Ce que je dois améliorer</th>
+        <td>
+          Les classes de problèmes P / NP / NP-complet et la réduction polynomiale.
+        </td>
+      </tr>
+      <tr>
+        <th>Stratégie pour progresser</th>
+        <td>
+          Refaire les exercices du cours et les TD, chercher des vidéos explicatives sur YouTube, et poser
+          des questions à l’intelligence artificielle pour qu’elle m’explique ces notions avec des mots
+          simples, jusqu’à ce que je les comprenne vraiment.
+        </td>
+      </tr>
+    </table>
+
+    <p>
+      <strong>Exercices d’application de la leçon :</strong> j’ai réussi les trois exercices proposés à la
+      fin du cours.
+    </p>
+  </main>
+
+  <footer>Portfolio évolutif – GBOKO Koffi Samuel – ALC2101 – Site statique auto-hébergé (HTML/CSS)</footer>
+</body>
+</html>
